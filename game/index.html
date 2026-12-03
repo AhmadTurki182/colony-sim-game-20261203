@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havenbrook — a colony sim</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; font-family: system-ui, sans-serif; }
+  #app { width: 1280px; margin: 0 auto; color: #f3f4f6; }
+  #topbar { height: 48px; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: #1f2937; border-bottom: 2px solid #374151; font-size: 15px; }
+  #topbar .chip { background: #111827; border: 1px solid #4b5563; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  #topbar #clock { font-weight: 700; color: #fde68a; }
+  #topbar #score { margin-left: auto; color: #a7f3d0; }
+  #topbar button { background: #374151; color: #f3f4f6; border: 1px solid #6b7280; border-radius: 8px; padding: 5px 10px; font-size: 15px; cursor: pointer; }
+  #topbar button:hover { background: #4b5563; }
+  #stage { position: relative; width: 1280px; height: 640px; }
+  #game { display: block; width: 1280px; height: 640px; }
+  #menu { position: absolute; top: 0; right: 0; bottom: 0; width: 248px; background: rgba(17, 24, 39, 0.94); border-left: 2px solid #4b5563; padding: 10px; overflow-y: auto; box-sizing: border-box; }
+  #menu h2 { margin: 2px 0 8px; font-size: 16px; color: #fde68a; }
+  #menu .hint { font-size: 11px; color: #9ca3af; margin: 0 0 8px; }
+  #menu .cards { display: grid; gap: 8px; }
+  #menu .card { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; text-align: left; background: #1f2937; color: #f3f4f6; border: 2px solid #4b5563; border-radius: 10px; padding: 6px 8px; cursor: pointer; font-size: 13px; }
+  #menu .card:hover { border-color: #facc15; }
+  #menu .card.selected { border-color: #22c55e; background: #14532d; }
+  #menu .card.poor { opacity: 0.55; }
+  #menu .card .icon { font-size: 20px; grid-row: span 3; align-self: center; }
+  #menu .card .name { font-weight: 700; }
+  #menu .card .cost { color: #fbbf24; font-size: 12px; }
+  #menu .card .desc { color: #d1d5db; font-size: 11px; line-height: 1.3; }
+  #menu.hidden { display: none; }
+  #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10, 12, 20, 0.82); text-align: center; }
+  #overlay.hidden { display: none; }
+  #overlay h1 { font-size: 44px; margin: 0 0 8px; color: #fde68a; }
+  #overlay p { max-width: 560px; font-size: 16px; line-height: 1.5; color: #e5e7eb; }
+  #overlay button { margin-top: 14px; font-size: 18px; padding: 10px 26px; border-radius: 10px; border: none; background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; }
+  #overlay button:hover { background: #4ade80; }
+  #logbar { display: flex; gap: 16px; align-items: flex-start; background: #1f2937; border-top: 2px solid #374151; padding: 8px 12px; min-height: 64px; box-sizing: border-box; }
+  #events { flex: 1; font-size: 13px; line-height: 1.45; color: #d1d5db; }
+  #status { width: 420px; font-size: 13px; line-height: 1.45; color: #fde68a; }
+  #status-label, #events-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <span class="chip" id="res-wood">🪵 0</span>
+    <span class="chip" id="res-food">🌾 0/0</span>
+    <span class="chip" id="res-stone">🪨 0</span>
+    <span class="chip" id="res-tools">🔧 0</span>
+    <span class="chip" id="res-gold">🪙 0</span>
+    <span id="clock">Day 1 · 🌱 Spring · 06:00</span>
+    <span id="score">Score 0 · 👥 0 · 😊 0</span>
+    <button id="btn-pause" title="Pause (Space)">⏸️</button>
+    <button id="btn-speed" title="Game speed (+/-)">1x</button>
+    <button id="btn-menu" title="Build menu (B)">🏗️ Build</button>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="1280" height="640" aria-label="Havenbrook colony sim: a top-down settlement where named colonists work, build and gather"></canvas>
+    <div id="menu">
+      <h2>🏗️ Raise a building</h2>
+      <p class="hint">Click a building, then a grass tile.</p>
+      <div class="cards"></div>
+    </div>
+    <div id="overlay">
+      <h1>Havenbrook</h1>
+      <p id="overlay-text">A little colony on the edge of the woods. Raise houses, farms and workshops, keep everyone fed through the winter, and grow the settlement day by day. Click a building in the menu, then click the map to place it — your colonists do the rest.</p>
+      <button id="overlay-start">Found the colony</button>
+    </div>
+  </div>
+  <div id="logbar">
+    <div><div id="events-label">Colony log</div><div id="events"></div></div>
+    <div><div id="status-label">Selected</div><div id="status"></div></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
